@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { CheckCircle2, Send } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -14,6 +15,7 @@ export function ContactForm() {
   const [feedback, setFeedback] = useState("");
 
   const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL?.trim() || "";
+  const targetEmail = SITE_CONFIG.contactEmail;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,6 +36,7 @@ export function ContactForm() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             type: "contact",
+            to: targetEmail,
             name: name.trim(),
             email: email.trim(),
             subject,
@@ -44,6 +47,37 @@ export function ContactForm() {
 
         if (!response.ok) {
           throw new Error("Erro ao enviar para o servidor.");
+        }
+      } else {
+        const response = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name: name.trim(),
+              email: email.trim(),
+              subject,
+              message: message.trim(),
+              _replyto: email.trim(),
+              _subject: `[Prompt Simples] ${subject} — ${name.trim()}`,
+              _template: "table",
+              _captcha: "false",
+            }),
+          }
+        );
+
+        const data = await response.json().catch(() => null);
+        if (
+          !response.ok ||
+          (data && data.success !== true && data.success !== "true")
+        ) {
+          throw new Error(
+            data?.message || "Erro ao encaminhar mensagem por e-mail."
+          );
         }
       }
 

@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
     ""
   ),
   contactEmail:
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contato@promptsimples.com.br",
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jonatastecx@gmail.com",
   locale: "pt_BR",
   language: "pt-BR",
   twitterHandle: "@promptsimples",
