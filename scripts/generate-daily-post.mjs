@@ -141,7 +141,7 @@ async function main() {
   }
 
   const finalSlug = slugify(targetTopic.slug || targetTopic.title);
-  const todayIso = new Date().toISOString().split("T")[0];
+  const todayIso = new Date(Date.now() - 3 * 3600 * 1000).toISOString().split("T")[0];
 
   const mdxPrompt = `
 Atue como Jonatas Alcântara, fundador e editor do portal brasileiro "Prompt Simples".
