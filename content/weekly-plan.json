@@ -39,6 +39,20 @@
       "status": "published",
       "publishedAt": "2026-11-29T12:00:20.429Z",
       "publishedUrl": "https://promptsimples.com.br/blog/criacao-de-conteudo-respostas-google-meu-negocio-ia"
+    },
+    {
+      "id": "auto-1796054373112",
+      "dayOfWeek": "Automático",
+      "scheduledDate": "2026-11-30",
+      "slot": "09:00",
+      "title": "Crie Conteúdo de Impacto em Minutos: Prompts de IA para Redes Sociais e Blogs de Pequenas Empresas",
+      "slug": "crie-conteudo-de-impacto-em-minutos-prompts-de-ia-para-redes-sociais-e-blogs-de-pequenas-empresas",
+      "category": "Criação de Conteúdo",
+      "angle": "Artigo prático focado em como pequenas empresas brasileiras podem usar prompts de IA para gerar rapidamente ideias de conteúdo, legendas, roteiros curtos para stories/reels e posts para blog, economizando tempo e mantendo a relevância.",
+      "promptFocus": "Prompts para: ideias de posts/stories, legendas persuasivas para vendas, roteiros curtos para vídeos de 15-30 segundos, tópicos para blog posts com SEO básico, criação de títulos e CTAs (Chamadas para Ação).",
+      "status": "published",
+      "publishedAt": "2026-11-30T15:59:49.225Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/crie-conteudo-de-impacto-em-minutos-prompts-de-ia-para-redes-sociais-e-blogs-de-pequenas-empresas"
     }
   ]
 }
