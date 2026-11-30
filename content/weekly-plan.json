@@ -53,6 +53,20 @@
       "status": "published",
       "publishedAt": "2026-11-30T15:59:49.225Z",
       "publishedUrl": "https://promptsimples.com.br/blog/crie-conteudo-de-impacto-em-minutos-prompts-de-ia-para-redes-sociais-e-blogs-de-pequenas-empresas"
+    },
+    {
+      "id": "editor-2026-11-30-1800",
+      "dayOfWeek": "Segunda-feira",
+      "scheduledDate": "2026-11-30",
+      "slot": "18:00",
+      "title": "Como Criar Assistentes de IA Personalizados para Sua Pequena Empresa Sem Saber Programar",
+      "slug": "ferramentas-de-ia-assistentes-personalizados-pequenas-empresas",
+      "category": "Ferramentas de IA",
+      "angle": "Configuração prática de GPTs, Gems e Projetos com regras fixas da empresa para eliminar retrabalho diário em pequenos negócios brasileiros.",
+      "promptFocus": "Assistente de comunicação e tom de voz, montador de orçamentos, criador de checklists/POPs internos e analista mensal de feedbacks de clientes.",
+      "status": "published",
+      "publishedAt": "2026-11-30T21:02:01.279Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/ferramentas-de-ia-assistentes-personalizados-pequenas-empresas"
     }
   ]
 }
