@@ -95,6 +95,20 @@
       "status": "published",
       "publishedAt": "2026-12-01T12:03:00.000Z",
       "publishedUrl": "https://promptsimples.com.br/blog/carreira-e-negocios-precificacao-combos-ticket-medio-ia"
+    },
+    {
+      "id": "editor-2026-12-01-1800",
+      "dayOfWeek": "Terça-feira",
+      "scheduledDate": "2026-12-01",
+      "slot": "18:00",
+      "title": "Como Usar IA pelo Celular com Fotos e Áudios para Agilizar a Rotina da Sua Pequena Empresa",
+      "slug": "ferramentas-de-ia-celular-fotos-audios-pequenas-empresas",
+      "category": "Ferramentas de IA",
+      "angle": "Uso multimodal de IA no celular (voz e câmera) para gerar orçamentos no WhatsApp, ler recibos, divulgar produtos por foto e resumir áudios longos de clientes.",
+      "promptFocus": "Áudio pós-visita em orçamento, leitura de fotos de cupons fiscais e anotações, foto de produto em post de venda e organizador de áudios longos de clientes.",
+      "status": "published",
+      "publishedAt": "2026-12-01T21:02:00.000Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/ferramentas-de-ia-celular-fotos-audios-pequenas-empresas"
     }
   ]
 }
