@@ -81,6 +81,20 @@
       "status": "published",
       "publishedAt": "2026-12-01T12:00:26.278Z",
       "publishedUrl": "https://promptsimples.com.br/blog/organizacao-financeira-descomplicada-prompts-de-ia-para-pequenas-empresas-brasileiras"
+    },
+    {
+      "id": "editor-2026-12-01-0900",
+      "dayOfWeek": "Terça-feira",
+      "scheduledDate": "2026-12-01",
+      "slot": "09:00",
+      "title": "Como Usar IA para Precificar Serviços, Montar Combos e Aumentar o Ticket Médio de Pequenas Empresas",
+      "slug": "carreira-e-negocios-precificacao-combos-ticket-medio-ia",
+      "category": "Carreira e Negócios",
+      "angle": "Revisão prática de custos ocultos, precificação sem prejuízo, criação de combos e respostas para pedidos de desconto em pequenos negócios brasileiros.",
+      "promptFocus": "Raio-X de preço e margem real, criador de combos e pacotes, respostas para pedidos de desconto no WhatsApp e tabela de preços em três opções.",
+      "status": "published",
+      "publishedAt": "2026-12-01T12:03:00.000Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/carreira-e-negocios-precificacao-combos-ticket-medio-ia"
     }
   ]
 }
