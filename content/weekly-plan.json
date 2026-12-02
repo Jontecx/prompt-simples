@@ -109,6 +109,20 @@
       "status": "published",
       "publishedAt": "2026-12-01T21:02:00.000Z",
       "publishedUrl": "https://promptsimples.com.br/blog/ferramentas-de-ia-celular-fotos-audios-pequenas-empresas"
+    },
+    {
+      "id": "editor-2026-12-02-0900",
+      "dayOfWeek": "Quarta-feira",
+      "scheduledDate": "2026-12-02",
+      "slot": "09:00",
+      "title": "Como Fazer Cobrança Amigável pelo WhatsApp com Prompts de IA (Sem Constranger o Cliente)",
+      "slug": "produtividade-cobranca-amigavel-whatsapp-ia",
+      "category": "Produtividade",
+      "angle": "Rotina semanal de lembretes preventivos, cobrança leve de atrasos recentes e acordos amigáveis de pagamento pelo WhatsApp para pequenas empresas e autônomos brasileiros.",
+      "promptFocus": "Lembrete antes do vencimento (Pix e boleto), cobrança de atraso recente (1 a 5 dias), proposta de acordo para dívida antiga e régua semanal de cobranças.",
+      "status": "published",
+      "publishedAt": "2026-12-02T12:00:00.000Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/produtividade-cobranca-amigavel-whatsapp-ia"
     }
   ]
 }
