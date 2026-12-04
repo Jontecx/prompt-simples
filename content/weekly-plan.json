@@ -137,6 +137,20 @@
       "status": "published",
       "publishedAt": "2026-12-02T21:02:00.000Z",
       "publishedUrl": "https://promptsimples.com.br/blog/criacao-de-conteudo-whatsapp-status-catalogo-transmissao-ia"
+    },
+    {
+      "id": "editor-2026-12-04-1800",
+      "dayOfWeek": "Sexta-feira",
+      "scheduledDate": "2026-12-04",
+      "slot": "18:00",
+      "title": "Como Usar o Google NotebookLM na Sua Pequena Empresa para Organizar Manuais, Contratos e Treinamentos",
+      "slug": "ferramentas-de-ia-notebooklm-pequenas-empresas",
+      "category": "Ferramentas de IA",
+      "angle": "Uso gratuito do Google NotebookLM como central de conhecimento fechada da empresa para treinar equipe, revisar contratos e consultar catálogos sem alucinações.",
+      "promptFocus": "Guia de integração de novos funcionários, auditoria prática de contratos e multas, consulta rápida de catálogo para WhatsApp e roteiro de treinamento em áudio.",
+      "status": "published",
+      "publishedAt": "2026-12-04T21:03:00.000Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/ferramentas-de-ia-notebooklm-pequenas-empresas"
     }
   ]
 }
