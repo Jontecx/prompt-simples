@@ -151,6 +151,20 @@
       "status": "published",
       "publishedAt": "2026-12-04T21:03:00.000Z",
       "publishedUrl": "https://promptsimples.com.br/blog/ferramentas-de-ia-notebooklm-pequenas-empresas"
+    },
+    {
+      "id": "editor-2026-12-05-0900",
+      "dayOfWeek": "Sábado",
+      "scheduledDate": "2026-12-05",
+      "slot": "09:00",
+      "title": "Como Usar Prompts de IA para Criar Propostas Comerciais e Orçamentos que Fecham Mais Vendas",
+      "slug": "carreira-e-negocios-propostas-comerciais-orcamentos-ia",
+      "category": "Carreira e Negócios",
+      "angle": "Estruturação de diagnósticos, propostas comerciais completas com limites de escopo, mensagens de envio no WhatsApp/e-mail e contrapropostas sem desconto seco para pequenas empresas brasileiras.",
+      "promptFocus": "Diagnóstico pré-orçamento, proposta comercial completa com escopo blindado, mensagem de envio no WhatsApp e e-mail, e ajuste de escopo sem queimar margem.",
+      "status": "published",
+      "publishedAt": "2026-12-05T12:05:00.000Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/carreira-e-negocios-propostas-comerciais-orcamentos-ia"
     }
   ]
 }
