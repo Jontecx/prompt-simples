@@ -179,6 +179,20 @@
       "status": "published",
       "publishedAt": "2026-12-06T12:05:00.000Z",
       "publishedUrl": "https://promptsimples.com.br/blog/produtividade-agendamentos-confirmacao-horarios-whatsapp-ia"
+    },
+    {
+      "id": "auto-1796731207736",
+      "dayOfWeek": "Automático",
+      "scheduledDate": "2026-12-08",
+      "slot": "09:00",
+      "title": "Como criar roteiros de vídeos curtos para o TikTok e Shorts do seu negócio local com IA",
+      "slug": "como-criar-roteiros-de-videos-curtos-para-o-tiktok-e-shorts-do-seu-negocio-local-com-ia",
+      "category": "Criação de Conteúdo",
+      "angle": "Ensina o empreendedor a transformar produtos físicos ou serviços em vídeos rápidos de 30 segundos que geram desejo de compra, focando na linguagem popular das redes sociais brasileiras.",
+      "promptFocus": "Prompts para estruturar roteiros no formato Gancho + Desenvolvimento + Chamada para Ação (CTA), adaptados para nichos como lojas de roupas, estética e prestação de serviços.",
+      "status": "published",
+      "publishedAt": "2026-12-08T12:00:29.817Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/como-criar-roteiros-de-videos-curtos-para-o-tiktok-e-shorts-do-seu-negocio-local-com-ia"
     }
   ]
 }
