@@ -193,6 +193,20 @@
       "status": "published",
       "publishedAt": "2026-12-08T12:00:29.817Z",
       "publishedUrl": "https://promptsimples.com.br/blog/como-criar-roteiros-de-videos-curtos-para-o-tiktok-e-shorts-do-seu-negocio-local-com-ia"
+    },
+    {
+      "id": "auto-1796817609062",
+      "dayOfWeek": "Automático",
+      "scheduledDate": "2026-12-09",
+      "slot": "09:00",
+      "title": "Como criar ofertas relâmpago no WhatsApp para queimar estoque usando IA",
+      "slug": "como-criar-ofertas-relampago-no-whatsapp-para-queimar-estoque-usando-ia",
+      "category": "Carreira e Negócios",
+      "angle": "Ensinar o pequeno lojista a usar a IA para criar campanhas de vendas rápidas e escassas, focadas em movimentar produtos parados sem parecer desesperado ou invasivo.",
+      "promptFocus": "Prompts para identificação de gatilhos mentais de urgência, roteiro de mensagens em três etapas (antecipação, oferta e lembrete final) e adaptação de linguagem para o público brasileiro.",
+      "status": "published",
+      "publishedAt": "2026-12-09T12:00:30.260Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/como-criar-ofertas-relampago-no-whatsapp-para-queimar-estoque-usando-ia"
     }
   ]
 }
