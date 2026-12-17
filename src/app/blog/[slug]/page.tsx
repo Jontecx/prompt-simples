@@ -22,6 +22,7 @@ import {
 } from "@/lib/site-config";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { AdSlot } from "@/components/AdSlot";
+import { NotionAffiliateBanner } from "@/components/NotionAffiliateBanner";
 
 interface PageProps {
   params: { slug: string };
@@ -309,6 +310,9 @@ export default function BlogPostPage({ params }: PageProps) {
                 </div>
               </div>
             </section>
+
+            {/* Banner Afiliado Notion no fechamento do artigo (isolado da sidebar e do AdSlot in-article) */}
+            <NotionAffiliateBanner variant="inline" />
 
             {/* Artigos Relacionados */}
             {relatedPosts.length > 0 && (

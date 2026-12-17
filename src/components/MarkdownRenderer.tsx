@@ -2,6 +2,7 @@ import React from "react";
 import { slugify } from "@/lib/site-config";
 import { CopyPromptBox } from "./CopyPromptBox";
 import { AdSlot } from "./AdSlot";
+import { NotionAffiliateBanner } from "./NotionAffiliateBanner";
 
 interface MarkdownRendererProps {
   content: string;
@@ -238,7 +239,11 @@ function parseBlocks(markdown: string): Block[] {
 
 export function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const blocks = parseBlocks(content);
+  const totalPrompts = blocks.filter((b) => b.type === "prompt").length;
+  // Exibe no meio do artigo após o 3º prompt (ou 2º se curto) para manter distância segura do AdSlot após o 2º parágrafo
+  const targetPromptForBanner = totalPrompts >= 4 ? 3 : totalPrompts >= 2 ? 2 : 0;
   let paragraphCount = 0;
+  let promptCount = 0;
 
   return (
     <div className="editorial-content space-y-5 text-[17px] leading-[1.8] text-gray-800">
@@ -277,14 +282,23 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             );
           }
 
-          case "prompt":
+          case "prompt": {
+            promptCount += 1;
+            const shouldInjectNotionBanner =
+              targetPromptForBanner > 0 &&
+              promptCount === targetPromptForBanner;
             return (
-              <CopyPromptBox
-                key={index}
-                prompt={block.content}
-                title={block.title}
-              />
+              <React.Fragment key={index}>
+                <CopyPromptBox
+                  prompt={block.content}
+                  title={block.title}
+                />
+                {shouldInjectNotionBanner && (
+                  <NotionAffiliateBanner variant="compact" />
+                )}
+              </React.Fragment>
             );
+          }
 
           case "code":
             return (

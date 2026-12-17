@@ -107,13 +107,16 @@ export default function TermosPage() {
 
         <section>
           <h2 className="text-xl font-bold text-gray-900">
-            4. Links Externos e Serviços de Terceiros
+            4. Links Externos, Afiliados e Serviços de Terceiros
           </h2>
           <p className="mt-2">
             Nossos artigos podem mencionar ou conter links para plataformas
-            externas de IA, documentações oficiais ou anúncios veiculados via
-            Google AdSense. Não temos controle sobre a disponibilidade, preços,
-            políticas de privacidade ou alterações de planos gratuitos/pagos
+            externas de IA, links de parceiros afiliados (como o Notion, devidamente
+            sinalizados nos blocos de recomendação), documentações oficiais ou anúncios
+            veiculados via Google AdSense. Caso você contrate ou se cadastre em uma
+            ferramenta por meio de um link de parceiro, o portal pode receber uma comissão
+            sem custo adicional para você. Não temos controle sobre a disponibilidade,
+            preços, políticas de privacidade ou alterações de planos gratuitos/pagos
             dessas plataformas terceiras.
           </p>
         </section>
