@@ -1,0 +1,185 @@
+---
+title: "Como Usar IA no Excel e Google Sheets: Prompts para Criar Fórmulas em Português e Limpar Planilhas"
+description: "Aprenda a usar prompts de IA para criar fórmulas em português no Excel e Google Sheets, corrigir erros e limpar planilhas de clientes."
+date: "2026-12-17"
+updatedAt: "2026-12-17"
+category: "Ferramentas de IA"
+author:
+  name: "Jonatas Alcântara"
+  role: "Fundador e Editor do Prompt Simples"
+  bio: "Especialista em automação, Inteligência Artificial aplicada e engenharia de prompts traduzindo a IA para o dia a dia de profissionais e empresas no Brasil."
+tags:
+  - excel
+  - google sheets
+  - ferramentas de ia
+  - planilhas
+  - prompts praticos
+featured: false
+---
+
+Todo empreendedor, autônomo ou gestor de pequena empresa no Brasil conhece a cena: no fim do expediente, você abre uma planilha no Excel ou no Google Sheets para conferir as vendas da semana, calcular comissões ou atualizar o estoque, trava em uma fórmula como `PROCV` ou `SOMASE` e perde quase uma hora tentando fazer a conta fechar. Quando não é a fórmula que dá erro `#N/D` ou `#VALOR!`, é uma lista de clientes exportada do WhatsApp ou da maquininha cheia de telefones sem padrão, nomes misturados e linhas duplicadas.
+
+A boa notícia é que você não precisa decorar funções nem assistir a tutoriais longos para resolver isso. Usando o ChatGPT, o Claude ou o Gemini com o pedido certo, a Inteligência Artificial funciona como um copiloto de planilhas: ela escreve a fórmula exata já adaptada para o português do Brasil, explica onde clicar, corrige erros na hora e ajuda a montar controles limpos do zero.
+
+## Por que a maioria das fórmulas geradas por IA dá erro no Brasil
+
+Quem já pediu uma fórmula para a IA e recebeu um erro imediato ao colar na célula quase sempre esbarrou em um problema simples de configuração regional. Por padrão, os modelos de IA respondem usando o padrão norte-americano do Excel e do Google Sheets, que muda o nome da função e o separador dos argumentos.
+
+No Brasil, o Excel configurado em português espera nomes como `SE`, `SOMASE`, `CONT.SE` e `PROCV`, além de ponto e vírgula (`;`) separando cada parte da fórmula. Já o padrão em inglês usa `IF`, `SUMIF`, `COUNTIF` e `VLOOKUP` separados por vírgula (`,`). No Google Sheets, ainda existe um detalhe extra: dependendo das configurações da sua conta Google, a planilha pode aceitar funções em português ou exigir funções em inglês com ponto e vírgula.
+
+### Os quatro detalhes que você sempre deve informar no prompt
+
+Para não perder tempo testando código errado, inclua estes quatro pontos antes de pedir qualquer fórmula:
+
+- **Qual ferramenta e idioma você usa:** diga explicitamente se está no "Excel em português do Brasil (usando `;`)" ou no "Google Sheets em português (ou inglês)".
+- **As letras das colunas e a linha inicial:** informe algo como "os nomes estão na coluna A, a forma de pagamento na coluna B e o valor em reais na coluna C, começando na linha 2".
+- **Como seus dados estão formatados:** avise se as datas estão em `DD/MM/AAAA`, se há valores com `R$` digitados como texto ou células vazias no meio da tabela.
+- **O resultado esperado na prática:** mostre um exemplo curto do que a célula deve responder (ex.: "quero que apareça Repor Estoque quando a quantidade for menor que 5").
+
+## 1. Como pedir fórmulas prontas para Excel e Google Sheets em português
+
+Imagine o cenário clássico de uma loja de roupas, clínica estética ou assistência técnica que precisa somar quanto entrou apenas no Pix durante o mês, calcular 5% de comissão só sobre vendas pagas ou avisar quando um produto chegou ao estoque mínimo. Em vez de procurar fóruns antigos na internet, você descreve a sua tabela e recebe a fórmula pronta para copiar e colar.
+
+Use o prompt abaixo sempre que precisar criar uma conta automática, cruzar duas abas da mesma planilha ou montar alertas visuais de prazo e estoque.
+
+```prompt title="Prompt 1: Gerador de Fórmulas em Português para Excel e Google Sheets"
+Atue como um especialista em Excel e Google Sheets acostumado a ajudar donos de pequenas empresas no Brasil.
+
+Preciso de uma fórmula pronta para copiar e colar sem erros.
+
+Dados da minha planilha:
+- Ferramenta e idioma: [Excel em português do Brasil (separador ;) / Google Sheets com funções em português / Google Sheets com funções em inglês]
+- Nome da aba (se houver cruzamento): [ex: Vendas_Dezembro]
+- Colunas existentes:
+  - Coluna [A]: [ex: Data no formato DD/MM/AAAA]
+  - Coluna [B]: [ex: Nome do cliente ou produto]
+  - Coluna [C]: [ex: Forma de pagamento: Pix, Crédito, Débito ou Dinheiro]
+  - Coluna [D]: [ex: Valor da venda em R$]
+- Linha onde começam os dados: [ex: linha 2, pois a linha 1 é o cabeçalho]
+
+O que eu quero calcular exatamente:
+[Descreva em português simples. Ex: quero somar na célula G2 apenas os valores da coluna D onde a coluna C seja igual a "Pix" e a data da coluna A seja do mês atual]
+
+Entregue:
+1. A fórmula exata pronta para copiar e colar (respeitando o separador ; do padrão brasileiro).
+2. Uma explicação em 3 linhas simples de como funciona cada parte da fórmula.
+3. Um passo a passo curto de onde colar e como arrastar a fórmula para as linhas de baixo, caso ela seja aplicada linha por linha.
+4. O que ajustar caso a planilha exiba erro de idioma ou formato de número.
+```
+
+Depois de colar a fórmula na primeira célula, confira se o resultado bate com uma conta rápida feita na calculadora para duas ou três linhas. Estando certo, dê dois cliques no quadradinho no canto inferior direito da célula (a alça de preenchimento) para aplicar nas demais linhas.
+
+## 2. Como corrigir erros como #VALOR!, #N/D e #REF! sem quebrar a cabeça
+
+Nada trava mais uma tarde de trabalho do que montar uma planilha inteira e dar de cara com `#N/D`, `#VALOR!`, `#DIV/0!` ou `#NOME?` no meio dos números. Na maioria das vezes, o problema não é complexo: basta um espaço sobrando no final do nome de um produto, um valor colado com texto "R$ " que a planilha não reconhece como número ou uma divisão por zero em um dia sem vendas.
+
+Em vez de apagar tudo e refazer na mão, copie a fórmula problemática e envie para a IA usando o prompt de diagnóstico abaixo.
+
+```prompt title="Prompt 2: Diagnóstico e Correção de Erros em Planilhas"
+Atue como analista de suporte especialista em Excel e Google Sheets.
+
+Minha planilha está exibindo um erro e não estou conseguindo descobrir o motivo.
+
+Detalhes do problema:
+- Ferramenta: [Excel em português / Google Sheets]
+- Fórmula atual que estou usando: [cole a fórmula exata aqui, ex: =PROCV(A2;Produtos!A:C;3;FALSO)]
+- Erro que aparece na célula: [ex: #N/D / #VALOR! / #NOME? / #DIV/0! / #REF!]
+- Exemplo real dos dados nas células envolvidas: [ex: na célula A2 está escrito "Camisa Polo M " e na aba Produtos está "Camisa Polo M"]
+
+Entregue:
+1. As 2 ou 3 causas mais prováveis desse erro considerando o padrão brasileiro (espaços extras, número salvo como texto, ponto vs vírgula ou separador ;).
+2. A versão corrigida da fórmula, já protegida com SEERRO (ou IFERROR, se for o caso) para mostrar um texto limpo ou zero quando não houver dado.
+3. Um teste rápido de 30 segundos para eu confirmar qual célula está causando o problema.
+```
+
+### Quando usar SEERRO para deixar a planilha apresentável
+
+Se você compartilha planilhas de orçamento, controle de entregas ou comissões com sócios, funcionários ou clientes, ver `#DIV/0!` ou `#N/D` passa impressão de arquivo quebrado. Ao pedir para a IA envolver a conta com `SEERRO(sua_formula; "-")` ou `SEERRO(sua_formula; 0)`, células ainda sem lançamento ficam limpas e seus somatórios finais param de quebrar.
+
+## 3. Como limpar listas bagunçadas de clientes, telefones e cadastros
+
+Quem trabalha com vendas pelo WhatsApp, agendamentos ou entregas sabe como os cadastros ficam bagunçados ao longo dos meses. Você exporta contatos de uma plataforma, junta com pedidos anotados no bloco de notas e termina com nomes todos em minúsculo, telefones ora com `+55`, ora sem o `9` na frente, e CPFs com pontos misturados.
+
+A IA resolve esse trabalho braçal de duas formas: criando fórmulas de limpeza (como `ARRUMAR`, `PRI.MAIÚSCULA` e `SUBSTITUIR`) para listas grandes, ou padronizando blocos de texto diretamente quando a lista tem algumas dezenas de contatos.
+
+```prompt title="Prompt 3: Limpeza e Padronização de Listas de Clientes"
+Atue como especialista em organização de dados e planilhas para pequenas empresas brasileiras.
+
+Tenho uma lista desorganizada que preciso limpar para usar no Excel ou Google Sheets.
+
+Como os dados estão hoje (cole de 3 a 5 linhas de exemplo fictício ou real sem dados sensíveis):
+[Ex:
+joao silva | (11) 98877-6655 | 12/3/2026
+MARIA SOUZA | 5511977665544 | 15.03.2026
+pedro   alves | 11 966554433 | 18/03/26]
+
+O que eu preciso padronizar:
+- Nomes: [ex: primeira letra de cada nome em maiúscula, removendo espaços duplos]
+- Telefones: [ex: apenas números no padrão 55 + DDD + 9 dígitos para importar em disparador/CRM, ou formato (XX) 9XXXX-XXXX]
+- Datas: [ex: todas no formato DD/MM/AAAA]
+- Duplicados: [ex: como identificar rapidamente clientes repetidos pelo telefone]
+
+Escolha a melhor saída e me entregue:
+1. As fórmulas prontas (em português para Excel ou Google Sheets) para eu aplicar em colunas auxiliares ao lado da minha lista original.
+2. O passo a passo para converter o resultado das fórmulas em valores fixos ("Colar somente valores") e apagar a coluna bagunçada com segurança.
+```
+
+Um truque valioso aqui é o famoso **"Colar somente valores"** (`Ctrl + Shift + V` no Google Sheets ou botão direito > *Colar Valores* no Excel). Depois que a fórmula limpar os nomes e telefones na coluna ao lado, copie os resultados limpos e cole como valores fixos antes de apagar a coluna antiga — assim você não perde os dados por acidente.
+
+## 4. Como criar uma planilha de controle sob medida do zero
+
+Baixar planilhas prontas da internet muitas vezes atrapalha mais do que ajuda: elas vêm cheias de abas escondidas, macros bloqueadas pelo antivírus e colunas que não têm nada a ver com a sua rotina. Com um bom prompt, você pede para a IA desenhar apenas as colunas essenciais para o seu negócio, já com as fórmulas de resumo no topo e as opções de lista suspensa.
+
+Funciona muito bem para controlar pedidos sob encomenda, comparação de cotações entre três fornecedores, estoque mínimo de insumos, manutenção de equipamentos ou escala de atendimentos da equipe.
+
+```prompt title="Prompt 4: Estruturador de Planilha Sob Medida com Fórmulas"
+Atue como consultor de produtividade e sistemas simples em planilhas para pequenos negócios no Brasil.
+
+Quero montar do zero uma planilha simples, leve e sem macros no [Excel / Google Sheets] para controlar [descreva o objetivo, ex: pedidos sob encomenda de uma confeitaria / cotações de fornecedores de materiais / comissões semanais da equipe do salão].
+
+Minha rotina real:
+- Quem vai preencher: [ex: eu mesmo pelo computador / a recepcionista pelo celular no Google Sheets]
+- O que preciso enxergar em 5 segundos ao abrir a planilha: [ex: quantos pedidos estão atrasados, total faturado na semana e valor a receber]
+- Informações que preciso registrar em cada linha: [ex: data do pedido, cliente, WhatsApp, produto, valor total, sinal pago no Pix, saldo restante, data de entrega e status]
+
+Entregue:
+1. A lista exata das colunas (da coluna A em diante) com o tipo de dado ideal para cada uma.
+2. As opções prontas para criar listas suspensas (Validação de Dados) na coluna de Status ou Categoria.
+3. Um mini painel de resumo (para colocar nas linhas 1 a 4 ou em uma segunda aba) com as fórmulas prontas em português.
+4. Duas dicas simples de Formatação Condicional (ex: pintar a linha de vermelho quando o prazo estiver vencido).
+```
+
+Se a sua equipe preenche tudo pelo celular durante o dia, dê preferência ao **Google Sheets**: ele salva na nuvem automaticamente, permite que duas pessoas editem ao mesmo tempo sem gerar versões "Planilha_Final_v3" e aceita listas suspensas fáceis de tocar na tela.
+
+## 5. Como resumir os números da semana sem virar analista de dados
+
+Ter a planilha organizada é metade do caminho; a outra metade é transformar as linhas em decisão prática toda sexta-feira ou segunda-feira de manhã. Você não precisa saber criar Tabela Dinâmica avançada para enxergar o que está dando resultado: basta copiar uma tabela enxuta de vendas ou atendimentos e pedir uma leitura objetiva.
+
+```prompt title="Prompt 5: Leitura Rápida de Dados e Resumo Semanal de Planilha"
+Atue como analista de negócios focado em pequenas empresas brasileiras.
+
+Vou colar abaixo um recorte da minha planilha de [ex: vendas da última semana / atendimentos / compras de insumos] sem dados confidenciais de clientes.
+
+Analise os números e me entregue um resumo direto em Português do Brasil:
+1. Os 3 principais destaques positivos (produtos, serviços, dias da semana ou canais com melhor resultado).
+2. Os 2 maiores gargalos ou alertas (itens parados, horários vazios, margens apertadas ou concentração excessiva em um único canal).
+3. O cálculo de ticket médio e participação percentual de cada categoria principal.
+4. Três ações práticas e baratas que posso executar já na próxima semana com base exclusivamente nesses números.
+
+Dados da planilha:
+[Cole aqui entre 10 e 60 linhas da sua tabela, incluindo os cabeçalhos das colunas]
+```
+
+### Cuidado básico com dados sensíveis na IA
+
+Antes de colar qualquer trecho da sua planilha no ChatGPT, Gemini ou Claude, **oculte ou apague colunas com CPF, CNPJ de terceiros, endereço residencial completo, telefone pessoal e dados bancários**. Substitua o nome completo do cliente por um código ou apenas pelo primeiro nome (ex.: `Cliente 01`, `Cliente 02`). Você obtém exatamente a mesma análise de faturamento, recorrência e ticket médio sem expor a privacidade de quem compra de você.
+
+## Próximo passo para aplicar hoje em 10 minutos
+
+Você não precisa refazer todas as planilhas da empresa nesta semana. Escolha **uma única dor imediata** — aquela planilha que você evita abrir porque dá trabalho demais — e teste o processo em três passos simples:
+
+1. Abra o arquivo que mais consome seu tempo hoje (lista de clientes, comissões, estoque ou orçamentos) e anote as letras das colunas principais.
+2. Copie o **Prompt 1** ou o **Prompt 3**, preencha os colchetes com a realidade do seu negócio e rode no ChatGPT, Claude ou Gemini.
+3. Salve a fórmula ou a estrutura validada como modelo limpo para reutilizar todo mês sem recomeçar do zero.
+
+Quando a IA cuida das fórmulas, dos erros e da limpeza de texto, a planilha deixa de ser um obstáculo técnico e volta a cumprir o papel dela: mostrar com clareza onde o seu negócio está ganhando tempo e dinheiro.

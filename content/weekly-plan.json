@@ -207,6 +207,20 @@
       "status": "published",
       "publishedAt": "2026-12-09T12:00:30.260Z",
       "publishedUrl": "https://promptsimples.com.br/blog/como-criar-ofertas-relampago-no-whatsapp-para-queimar-estoque-usando-ia"
+    },
+    {
+      "id": "editor-2026-12-17-1800",
+      "dayOfWeek": "Quinta-feira",
+      "scheduledDate": "2026-12-17",
+      "slot": "18:00",
+      "title": "Como Usar IA no Excel e Google Sheets: Prompts para Criar Fórmulas em Português e Limpar Planilhas",
+      "slug": "ferramentas-de-ia-excel-google-sheets-formulas-pequenas-empresas",
+      "category": "Ferramentas de IA",
+      "angle": "Uso prático de ChatGPT, Claude e Gemini como copiloto para Excel e Google Sheets em português do Brasil: geração de fórmulas com ponto e vírgula, correção de erros, limpeza de listas de clientes e criação de planilhas de controle do zero.",
+      "promptFocus": "Gerador de fórmulas em português, diagnóstico e correção de erros (#N/D, #VALOR!, #DIV/0!), limpeza de cadastros e telefones, estruturador de planilha sob medida e resumo semanal de dados.",
+      "status": "published",
+      "publishedAt": "2026-12-17T21:05:00.000Z",
+      "publishedUrl": "https://promptsimples.com.br/blog/ferramentas-de-ia-excel-google-sheets-formulas-pequenas-empresas"
     }
   ]
 }
