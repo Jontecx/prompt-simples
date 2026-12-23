@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, Sparkles, X } from "lucide-react";
-import { CATEGORIES, SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG, TOPICS } from "@/lib/site-config";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -26,15 +26,15 @@ export function Header() {
 
         <nav
           aria-label="Navegação principal"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-5 md:flex"
         >
-          {CATEGORIES.map((category) => (
+          {TOPICS.map((topic) => (
             <Link
-              key={category.slug}
-              href={`/?categoria=${category.slug}#artigos`}
+              key={topic.slug}
+              href={`/tema/${topic.slug}`}
               className="text-sm font-medium text-gray-600 transition hover:text-brand-blue"
             >
-              {category.name}
+              {topic.name}
             </Link>
           ))}
           <span className="h-4 w-px bg-gray-200" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function Header() {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-          className="inline-flex items-center justify-center rounded-lg border border-gray-200 p-2 text-gray-700 hover:bg-gray-50 md:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-gray-200 p-2 text-gray-700 hover:bg-gray-50 md:hidden"
         >
           {mobileMenuOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -72,29 +72,30 @@ export function Header() {
           aria-label="Navegação móvel"
           className="border-t border-gray-100 bg-white px-4 py-4 md:hidden"
         >
-          <div className="flex flex-col space-y-3">
-            {CATEGORIES.map((category) => (
+          <div className="flex flex-col space-y-1.5">
+            {TOPICS.map((topic) => (
               <Link
-                key={category.slug}
-                href={`/?categoria=${category.slug}#artigos`}
+                key={topic.slug}
+                href={`/tema/${topic.slug}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-blue"
+                className="flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 hover:text-brand-blue"
               >
-                {category.name}
+                <span>{topic.situationTitle}</span>
+                <span className="text-xs text-gray-400">{topic.name}</span>
               </Link>
             ))}
-            <hr className="border-gray-100" />
+            <hr className="my-2 border-gray-100" />
             <Link
               href="/sobre"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
             >
-              Sobre Nós
+              Sobre o autor
             </Link>
             <Link
               href="/contato"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
             >
               Contato
             </Link>

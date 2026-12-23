@@ -164,6 +164,36 @@ test("Sitemap não inclui /previa e robots bloqueia /previa/", () => {
   );
 });
 
+test("CookieBanner nasce com análise e publicidade desmarcados (opt-in LGPD)", () => {
+  const cookieSource = fs.readFileSync(
+    path.join(ROOT, "src", "components", "CookieBanner.tsx"),
+    "utf8"
+  );
+  assert.ok(
+    cookieSource.includes("const [analytics, setAnalytics] = useState(false);"),
+    "analytics deve iniciar como false"
+  );
+  assert.ok(
+    cookieSource.includes("const [advertising, setAdvertising] = useState(false);"),
+    "advertising deve iniciar como false"
+  );
+});
+
+test("Página /sobre traz Jonatas Alcântara como autor real sem texto genérico de equipe", () => {
+  const sobreSource = fs.readFileSync(
+    path.join(ROOT, "src", "app", "sobre", "page.tsx"),
+    "utf8"
+  );
+  assert.ok(
+    sobreSource.includes("Jonatas Alcântara"),
+    "Página /sobre deve identificar Jonatas Alcântara"
+  );
+  assert.ok(
+    !sobreSource.toLowerCase().includes("equipe de entusiastas"),
+    "Página /sobre não deve falar em equipe de entusiastas"
+  );
+});
+
 if (!process.exitCode) {
   console.log(`\nOK: ${passed} verificações passaram sem erro.`);
 }

@@ -16,8 +16,9 @@ const STORAGE_KEY = "prompt_simples_cookie_consent";
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [analytics, setAnalytics] = useState(true);
-  const [advertising, setAdvertising] = useState(true);
+  // LGPD opt-in: cookies opcionais nascem sempre desmarcados
+  const [analytics, setAnalytics] = useState(false);
+  const [advertising, setAdvertising] = useState(false);
 
   useEffect(() => {
     try {
@@ -38,6 +39,15 @@ export function CookieBanner() {
     }
     setVisible(false);
     setShowSettings(false);
+  };
+
+  const handleEssentialOnly = () => {
+    savePreferences({
+      essential: true,
+      analytics: false,
+      advertising: false,
+      updatedAt: new Date().toISOString(),
+    });
   };
 
   const handleAcceptAll = () => {
@@ -65,21 +75,19 @@ export function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Aviso de Cookies e Privacidade"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl rounded-2xl border border-gray-200 bg-white/95 p-4 shadow-xl backdrop-blur sm:p-5"
+      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-4xl rounded-2xl border border-gray-200 bg-white/95 p-4 shadow-xl backdrop-blur sm:bottom-4 sm:left-4 sm:right-4 sm:p-5"
     >
       {!showSettings ? (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-blue">
               <Cookie className="h-4 w-4" aria-hidden="true" />
             </span>
             <p className="text-xs leading-relaxed text-gray-700 sm:text-sm">
-              Utilizamos cookies essenciais, de análise e de publicidade (incluindo
-              cookies DART do Google AdSense) para melhorar sua leitura e manter o{" "}
-              <strong className="font-semibold text-gray-900">
-                Prompt Simples
-              </strong>{" "}
-              gratuito. Ao continuar, você concorda com nossa{" "}
+              Usamos cookies essenciais para o site funcionar. Cookies opcionais
+              de análise e publicidade começam{" "}
+              <strong className="font-semibold text-gray-900">desativados</strong>{" "}
+              e só são ligados se você autorizar. Veja detalhes na{" "}
               <Link
                 href="/privacidade"
                 className="font-medium text-brand-blue underline underline-offset-2 hover:text-brand-blueDark"
@@ -90,11 +98,18 @@ export function CookieBanner() {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:shrink-0 lg:flex-nowrap">
+            <button
+              type="button"
+              onClick={handleEssentialOnly}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 transition hover:bg-gray-50"
+            >
+              Apenas essenciais
+            </button>
             <button
               type="button"
               onClick={() => setShowSettings(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 transition hover:bg-gray-50"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 transition hover:bg-gray-50"
             >
               <Settings className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Configurar</span>
@@ -102,7 +117,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="inline-flex items-center justify-center rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blueDark"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blueDark"
             >
               Aceitar todos
             </button>
@@ -121,14 +136,14 @@ export function CookieBanner() {
               type="button"
               onClick={() => setShowSettings(false)}
               aria-label="Voltar ao aviso resumido"
-              className="rounded-md p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+              className="flex h-9 w-9 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-800"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+            <div className="rounded-xl border border-gray-200 bg-gray-50 p-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-gray-900">
                   Essenciais
@@ -137,18 +152,18 @@ export function CookieBanner() {
                   Sempre ativo
                 </span>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-gray-600">
-                Necessários para segurança, navegação e armazenamento da sua escolha de consentimento.
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-600">
+                Necessários para segurança, navegação e guardar sua escolha de consentimento.
               </p>
             </div>
 
             <label
               htmlFor="cookie-analytics"
-              className="cursor-pointer rounded-xl border border-gray-200 bg-white p-3 transition hover:border-blue-200"
+              className="cursor-pointer rounded-xl border border-gray-200 bg-white p-3.5 transition hover:border-blue-200"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-gray-900">
-                  Analíticos (GA4)
+                  Análise (GA4)
                 </span>
                 <input
                   id="cookie-analytics"
@@ -156,19 +171,19 @@ export function CookieBanner() {
                   type="checkbox"
                   checked={analytics}
                   onChange={(e) => setAnalytics(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-brand-blue focus:ring-brand-blue"
+                  className="h-5 w-5 rounded border-gray-300 text-brand-blue focus:ring-brand-blue"
                 />
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-gray-600">
-                Ajudam a entender quais guias e prompts são mais úteis de forma agregada.
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-600">
+                Opcional. Ajuda a entender quais modelos são mais úteis de forma agregada.
               </p>
             </label>
 
             <label
               htmlFor="cookie-advertising"
-              className="cursor-pointer rounded-xl border border-gray-200 bg-white p-3 transition hover:border-blue-200"
+              className="cursor-pointer rounded-xl border border-gray-200 bg-white p-3.5 transition hover:border-blue-200"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-gray-900">
                   Publicidade (AdSense)
                 </span>
@@ -178,27 +193,27 @@ export function CookieBanner() {
                   type="checkbox"
                   checked={advertising}
                   onChange={(e) => setAdvertising(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-brand-blue focus:ring-brand-blue"
+                  className="h-5 w-5 rounded border-gray-300 text-brand-blue focus:ring-brand-blue"
                 />
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-gray-600">
-                Permitem anúncios relevantes via cookies DART do Google para sustentar o portal.
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-600">
+                Opcional. Permite anúncios do Google para manter o acesso gratuito ao site.
               </p>
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:justify-end">
             <button
               type="button"
               onClick={handleSaveCustom}
-              className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-800 transition hover:bg-gray-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-800 transition hover:bg-gray-50"
             >
               Salvar preferências
             </button>
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blueDark"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blueDark"
             >
               Aceitar todos
             </button>

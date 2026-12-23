@@ -66,6 +66,8 @@ export function slugify(text: string): string {
 export interface TopicConfig {
   slug: string;
   name: string;
+  situationTitle: string;
+  pageTitle: string;
   description: string;
   badgeClass: string;
   orderedSlugs: string[];
@@ -75,8 +77,10 @@ export const TOPICS: TopicConfig[] = [
   {
     slug: "cobranca",
     name: "Cobrança",
+    situationTitle: "Cobrar sem constranger",
+    pageTitle: "Cobrar cliente pelo WhatsApp sem constranger",
     description:
-      "Modelos prontos e gerador para lembrar vencimentos, cobrar atrasos pelo WhatsApp e propor parcelamento sem desgastar o cliente.",
+      "Modelos prontos e gerador para lembrar vencimentos, cobrar atrasos pelo WhatsApp e propor parcelamento sem desgastar o relacionamento.",
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     orderedSlugs: [
       "produtividade-cobranca-amigavel-whatsapp-ia",
@@ -87,21 +91,25 @@ export const TOPICS: TopicConfig[] = [
   {
     slug: "whatsapp",
     name: "WhatsApp",
+    situationTitle: "Vender pelo WhatsApp",
+    pageTitle: "Vender e atender pelo WhatsApp",
     description:
-      "Mensagens prontas para atender rápido, confirmar horários, recuperar orçamentos parados e vender pelo WhatsApp.",
+      "Mensagens prontas para responder rápido, confirmar horários, montar catálogo/Status e recuperar orçamentos parados no WhatsApp.",
     badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
     orderedSlugs: [
       "carreira-e-negocios-atendimento-vendas-whatsapp-pequenas-empresas",
-      "produtividade-cobranca-amigavel-whatsapp-ia",
       "produtividade-agendamentos-confirmacao-horarios-whatsapp-ia",
       "criacao-de-conteudo-whatsapp-status-catalogo-transmissao-ia",
+      "produtividade-cobranca-amigavel-whatsapp-ia",
     ],
   },
   {
     slug: "financeiro",
     name: "Financeiro",
+    situationTitle: "Organizar o caixa",
+    pageTitle: "Organizar o caixa da pequena empresa",
     description:
-      "Guias práticos para organizar fluxo de caixa, precificar melhor e manter recebimentos em dia na pequena empresa.",
+      "Prompts práticos para classificar extratos, prever furos de caixa, precificar melhor e manter recebimentos em dia.",
     badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
     orderedSlugs: [
       "carreira-e-negocios-fluxo-de-caixa-pequenas-empresas-ia",
@@ -113,26 +121,31 @@ export const TOPICS: TopicConfig[] = [
   {
     slug: "conteudo",
     name: "Conteúdo",
+    situationTitle: "Criar conteúdo",
+    pageTitle: "Criar conteúdo para redes sociais e Google",
     description:
-      "Estruturas curtas para status de WhatsApp, Google Meu Negócio, calendário editorial e roteiros de vídeo.",
+      "Estruturas curtas para responder avaliações no Google, montar calendário editorial, roteiros de Reels e textos para redes sociais.",
     badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
     orderedSlugs: [
-      "criacao-de-conteudo-whatsapp-status-catalogo-transmissao-ia",
       "criacao-de-conteudo-respostas-google-meu-negocio-ia",
       "criacao-de-conteudo-calendario-editorial-roteiros-reels",
       "crie-conteudo-de-impacto-em-minutos-prompts-de-ia-para-redes-sociais-e-blogs-de-pequenas-empresas",
+      "criacao-de-conteudo-whatsapp-status-catalogo-transmissao-ia",
     ],
   },
   {
     slug: "planilhas",
     name: "Planilhas e Rotina",
+    situationTitle: "Planilhas e rotina",
+    pageTitle: "Planilhas, fórmulas e rotina com IA",
     description:
-      "Atalhos práticos para organizar tarefas, relatórios, e-mails e controles simples sem perder horas.",
+      "Atalhos práticos para criar fórmulas no Excel/Sheets, organizar reuniões, propostas, e-mails e ferramentas de IA no dia a dia.",
     badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
     orderedSlugs: [
+      "ferramentas-de-ia-excel-google-sheets-formulas-pequenas-empresas",
       "produtividade-rotina-ia-prompts-diarios",
       "produtividade-reunioes-emails-relatorios-ia",
-      "carreira-e-negocios-fluxo-de-caixa-pequenas-empresas-ia",
+      "carreira-e-negocios-propostas-comerciais-orcamentos-ia",
     ],
   },
 ];

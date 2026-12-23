@@ -290,6 +290,42 @@ function parseCta(raw: unknown): ArticleCtaType {
   return "nenhum";
 }
 
+function inferTopicSlug(
+  slug: string,
+  categorySlug: string,
+  tags: string[],
+  explicitTopic?: string
+): string {
+  if (explicitTopic) {
+    const normalized = slugify(explicitTopic);
+    if (getTopicBySlug(normalized)) return normalized;
+  }
+
+  const haystack = `${slug} ${tags.join(" ")}`.toLowerCase();
+  if (haystack.includes("cobranca") || haystack.includes("cobran")) {
+    return "cobranca";
+  }
+  if (haystack.includes("whatsapp")) {
+    return "whatsapp";
+  }
+  if (
+    haystack.includes("fluxo-de-caixa") ||
+    haystack.includes("financeir") ||
+    haystack.includes("precificacao")
+  ) {
+    return "financeiro";
+  }
+  if (
+    categorySlug === "criacao-de-conteudo" ||
+    haystack.includes("reels") ||
+    haystack.includes("google-meu-negocio") ||
+    haystack.includes("redes-sociais")
+  ) {
+    return "conteudo";
+  }
+  return "planilhas";
+}
+
 function getPostFileNames(): string[] {
   if (!fs.existsSync(POSTS_DIRECTORY)) {
     return [];
@@ -332,7 +368,16 @@ function parsePostFile(fileName: string): Post {
         : DEFAULT_AUTHOR.bio,
   };
 
-  const topic = data.topic ? slugify(String(data.topic)) : undefined;
+  const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
+  const categorySlug = matchedCategory
+    ? matchedCategory.slug
+    : slugify(categoryName);
+  const topic = inferTopicSlug(
+    slug,
+    categorySlug,
+    tags,
+    data.topic ? String(data.topic) : undefined
+  );
   const kind = data.kind ? String(data.kind).trim().toLowerCase() : undefined;
   const related = Array.isArray(data.related)
     ? data.related.map((item) => String(item).trim()).filter(Boolean)
@@ -347,15 +392,13 @@ function parsePostFile(fileName: string): Post {
     date: String(data.date || "2026-11-01"),
     updatedAt: String(data.updatedAt || data.date || "2026-11-01"),
     category: matchedCategory ? matchedCategory.name : categoryName,
-    categorySlug: matchedCategory
-      ? matchedCategory.slug
-      : slugify(categoryName),
+    categorySlug,
     topic,
     kind,
     author: authorData,
     readingTime,
     wordCount,
-    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    tags,
     featured: Boolean(data.featured),
     firstPrompt: topModelPreview || (firstPromptObj ? firstPromptObj.content : ""),
     firstPromptTitle:

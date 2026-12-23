@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { CATEGORIES, SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG, TOPICS } from "@/lib/site-config";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -28,16 +28,16 @@ export function Footer() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-900">
-              Categorias
+              Trilhas por Situação
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm">
-              {CATEGORIES.map((cat) => (
-                <li key={cat.slug}>
+              {TOPICS.map((topic) => (
+                <li key={topic.slug}>
                   <Link
-                    href={`/?categoria=${cat.slug}#artigos`}
+                    href={`/tema/${topic.slug}`}
                     className="text-gray-600 transition hover:text-brand-blue"
                   >
-                    {cat.name}
+                    {topic.situationTitle}
                   </Link>
                 </li>
               ))}
