@@ -63,6 +63,86 @@ export function slugify(text: string): string {
     .replace(/-+/g, "-");
 }
 
+export interface TopicConfig {
+  slug: string;
+  name: string;
+  description: string;
+  badgeClass: string;
+  orderedSlugs: string[];
+}
+
+export const TOPICS: TopicConfig[] = [
+  {
+    slug: "cobranca",
+    name: "Cobrança",
+    description:
+      "Modelos prontos e gerador para lembrar vencimentos, cobrar atrasos pelo WhatsApp e propor parcelamento sem desgastar o cliente.",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    orderedSlugs: [
+      "produtividade-cobranca-amigavel-whatsapp-ia",
+      "carreira-e-negocios-fluxo-de-caixa-pequenas-empresas-ia",
+      "carreira-e-negocios-atendimento-vendas-whatsapp-pequenas-empresas",
+    ],
+  },
+  {
+    slug: "whatsapp",
+    name: "WhatsApp",
+    description:
+      "Mensagens prontas para atender rápido, confirmar horários, recuperar orçamentos parados e vender pelo WhatsApp.",
+    badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+    orderedSlugs: [
+      "carreira-e-negocios-atendimento-vendas-whatsapp-pequenas-empresas",
+      "produtividade-cobranca-amigavel-whatsapp-ia",
+      "produtividade-agendamentos-confirmacao-horarios-whatsapp-ia",
+      "criacao-de-conteudo-whatsapp-status-catalogo-transmissao-ia",
+    ],
+  },
+  {
+    slug: "financeiro",
+    name: "Financeiro",
+    description:
+      "Guias práticos para organizar fluxo de caixa, precificar melhor e manter recebimentos em dia na pequena empresa.",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+    orderedSlugs: [
+      "carreira-e-negocios-fluxo-de-caixa-pequenas-empresas-ia",
+      "organizacao-financeira-descomplicada-prompts-de-ia-para-pequenas-empresas-brasileiras",
+      "carreira-e-negocios-precificacao-combos-ticket-medio-ia",
+      "produtividade-cobranca-amigavel-whatsapp-ia",
+    ],
+  },
+  {
+    slug: "conteudo",
+    name: "Conteúdo",
+    description:
+      "Estruturas curtas para status de WhatsApp, Google Meu Negócio, calendário editorial e roteiros de vídeo.",
+    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    orderedSlugs: [
+      "criacao-de-conteudo-whatsapp-status-catalogo-transmissao-ia",
+      "criacao-de-conteudo-respostas-google-meu-negocio-ia",
+      "criacao-de-conteudo-calendario-editorial-roteiros-reels",
+      "crie-conteudo-de-impacto-em-minutos-prompts-de-ia-para-redes-sociais-e-blogs-de-pequenas-empresas",
+    ],
+  },
+  {
+    slug: "planilhas",
+    name: "Planilhas e Rotina",
+    description:
+      "Atalhos práticos para organizar tarefas, relatórios, e-mails e controles simples sem perder horas.",
+    badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
+    orderedSlugs: [
+      "produtividade-rotina-ia-prompts-diarios",
+      "produtividade-reunioes-emails-relatorios-ia",
+      "carreira-e-negocios-fluxo-de-caixa-pequenas-empresas-ia",
+    ],
+  },
+];
+
+export function getTopicBySlug(slug?: string): TopicConfig | undefined {
+  if (!slug) return undefined;
+  const normalized = slugify(slug);
+  return TOPICS.find((topic) => topic.slug === normalized);
+}
+
 export function getCategoryBySlug(slug: string): CategoryConfig | undefined {
   return CATEGORIES.find((cat) => cat.slug === slug);
 }

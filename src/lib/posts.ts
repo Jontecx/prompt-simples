@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { getCategoryByName, slugify } from "./site-config";
+import { getCategoryByName, getTopicBySlug, slugify } from "./site-config";
 
 const POSTS_DIRECTORY = path.join(process.cwd(), "content", "posts");
 
@@ -17,6 +17,38 @@ export interface PostHeading {
   level: 2 | 3;
 }
 
+export interface TopModelItem {
+  title?: string;
+  text: string;
+}
+
+export interface BeforeAfterBlock {
+  antes: string;
+  depois: string;
+  explicacao: string;
+}
+
+export interface FaqItem {
+  pergunta: string;
+  resposta: string;
+}
+
+export interface StepItem {
+  titulo?: string;
+  descricao: string;
+}
+
+export interface RealExampleBlock {
+  contexto?: string;
+  texto: string;
+}
+
+export interface GeneratorConfig {
+  type: "cobranca";
+}
+
+export type ArticleCtaType = "nenhum" | "pack" | "curso" | "diagnostico-tecx";
+
 export interface PostMeta {
   slug: string;
   title: string;
@@ -25,6 +57,8 @@ export interface PostMeta {
   updatedAt: string;
   category: string;
   categorySlug: string;
+  topic?: string;
+  kind?: string;
   author: PostAuthor;
   readingTime: number;
   wordCount: number;
@@ -33,6 +67,16 @@ export interface PostMeta {
   firstPrompt: string;
   firstPromptTitle: string;
   promptCount: number;
+  modeloTopo: TopModelItem[];
+  antesDepois?: BeforeAfterBlock;
+  passoAPasso: StepItem[];
+  exemploReal?: RealExampleBlock;
+  faq: FaqItem[];
+  related: string[];
+  nextStep?: string;
+  generator?: GeneratorConfig;
+  cta: ArticleCtaType;
+  ogImage?: string;
 }
 
 export interface Post extends PostMeta {
@@ -132,6 +176,120 @@ export function extractPromptsFromMarkdown(markdown: string): ExtractedPrompt[] 
   return prompts;
 }
 
+function parseModeloTopo(raw: unknown): TopModelItem[] {
+  if (!raw) return [];
+  if (typeof raw === "string") {
+    const text = raw.trim();
+    return text ? [{ text }] : [];
+  }
+  if (Array.isArray(raw)) {
+    const items: TopModelItem[] = [];
+    for (const entry of raw) {
+      if (typeof entry === "string" && entry.trim()) {
+        items.push({ text: entry.trim() });
+      } else if (entry && typeof entry === "object") {
+        const record = entry as Record<string, unknown>;
+        const text = String(record.text || record.texto || "").trim();
+        const title = record.title || record.titulo;
+        if (text) {
+          items.push({
+            title: title ? String(title).trim() : undefined,
+            text,
+          });
+        }
+      }
+    }
+    return items;
+  }
+  return [];
+}
+
+function parseAntesDepois(raw: unknown): BeforeAfterBlock | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const record = raw as Record<string, unknown>;
+  const antes = String(record.antes || "").trim();
+  const depois = String(record.depois || "").trim();
+  const explicacao = String(record.explicacao || "").trim();
+  if (!antes || !depois) return undefined;
+  return { antes, depois, explicacao };
+}
+
+function parsePassoAPasso(raw: unknown): StepItem[] {
+  if (!Array.isArray(raw)) return [];
+  const items: StepItem[] = [];
+  for (const entry of raw) {
+    if (typeof entry === "string" && entry.trim()) {
+      items.push({ descricao: entry.trim() });
+    } else if (entry && typeof entry === "object") {
+      const record = entry as Record<string, unknown>;
+      const descricao = String(record.descricao || record.texto || "").trim();
+      const titulo = record.titulo ? String(record.titulo).trim() : undefined;
+      if (descricao) {
+        items.push({ titulo, descricao });
+      }
+    }
+  }
+  return items;
+}
+
+function parseExemploReal(raw: unknown): RealExampleBlock | undefined {
+  if (!raw) return undefined;
+  if (typeof raw === "string") {
+    const texto = raw.trim();
+    return texto ? { texto } : undefined;
+  }
+  if (typeof raw === "object") {
+    const record = raw as Record<string, unknown>;
+    const texto = String(record.texto || "").trim();
+    const contexto = record.contexto ? String(record.contexto).trim() : undefined;
+    return texto ? { contexto, texto } : undefined;
+  }
+  return undefined;
+}
+
+function parseFaq(raw: unknown): FaqItem[] {
+  if (!Array.isArray(raw)) return [];
+  const items: FaqItem[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object") continue;
+    const record = entry as Record<string, unknown>;
+    const pergunta = String(record.pergunta || "").trim();
+    const resposta = String(record.resposta || "").trim();
+    if (pergunta && resposta) {
+      items.push({ pergunta, resposta });
+    }
+    if (items.length >= 3) break;
+  }
+  return items;
+}
+
+function parseGenerator(raw: unknown): GeneratorConfig | undefined {
+  if (!raw) return undefined;
+  const typeValue =
+    typeof raw === "string"
+      ? raw.trim().toLowerCase()
+      : typeof raw === "object"
+        ? String((raw as Record<string, unknown>).type || "")
+            .trim()
+            .toLowerCase()
+        : "";
+
+  if (typeValue === "cobranca") {
+    return { type: "cobranca" };
+  }
+  return undefined;
+}
+
+function parseCta(raw: unknown): ArticleCtaType {
+  const value = String(raw || "nenhum")
+    .trim()
+    .toLowerCase();
+  if (value === "pack" || value === "curso" || value === "diagnostico-tecx") {
+    return value;
+  }
+  return "nenhum";
+}
+
 function getPostFileNames(): string[] {
   if (!fs.existsSync(POSTS_DIRECTORY)) {
     return [];
@@ -156,8 +314,14 @@ function parsePostFile(fileName: string): Post {
   const extractedPrompts = extractPromptsFromMarkdown(content);
   const firstPromptObj = extractedPrompts[0];
 
+  const modeloTopo = parseModeloTopo(data.modeloTopo);
+  const topModelPreview = modeloTopo[0]?.text || "";
+
   const authorData: PostAuthor = {
-    name: DEFAULT_AUTHOR.name,
+    name:
+      data.author && typeof data.author === "object" && data.author.name
+        ? String(data.author.name)
+        : DEFAULT_AUTHOR.name,
     role:
       data.author && typeof data.author === "object" && data.author.role
         ? String(data.author.role)
@@ -167,6 +331,14 @@ function parsePostFile(fileName: string): Post {
         ? String(data.author.bio)
         : DEFAULT_AUTHOR.bio,
   };
+
+  const topic = data.topic ? slugify(String(data.topic)) : undefined;
+  const kind = data.kind ? String(data.kind).trim().toLowerCase() : undefined;
+  const related = Array.isArray(data.related)
+    ? data.related.map((item) => String(item).trim()).filter(Boolean)
+    : [];
+  const nextStep = data.nextStep ? String(data.nextStep).trim() : undefined;
+  const ogImage = data.ogImage ? String(data.ogImage).trim() : undefined;
 
   return {
     slug,
@@ -178,14 +350,28 @@ function parsePostFile(fileName: string): Post {
     categorySlug: matchedCategory
       ? matchedCategory.slug
       : slugify(categoryName),
+    topic,
+    kind,
     author: authorData,
     readingTime,
     wordCount,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     featured: Boolean(data.featured),
-    firstPrompt: firstPromptObj ? firstPromptObj.content : "",
-    firstPromptTitle: firstPromptObj ? firstPromptObj.title : "Prompt Prático",
-    promptCount: extractedPrompts.length,
+    firstPrompt: topModelPreview || (firstPromptObj ? firstPromptObj.content : ""),
+    firstPromptTitle:
+      modeloTopo[0]?.title ||
+      (firstPromptObj ? firstPromptObj.title : "Modelo Pronto"),
+    promptCount: extractedPrompts.length + modeloTopo.length,
+    modeloTopo,
+    antesDepois: parseAntesDepois(data.antesDepois),
+    passoAPasso: parsePassoAPasso(data.passoAPasso),
+    exemploReal: parseExemploReal(data.exemploReal),
+    faq: parseFaq(data.faq),
+    related,
+    nextStep,
+    generator: parseGenerator(data.generator),
+    cta: parseCta(data.cta),
+    ogImage,
     content,
     headings,
   };
@@ -194,7 +380,8 @@ function parsePostFile(fileName: string): Post {
 export function getAllPosts(): PostMeta[] {
   const files = getPostFileNames();
   const posts = files.map((file) => {
-    const { content: _content, headings: _headings, ...meta } = parsePostFile(file);
+    const { content: _content, headings: _headings, ...meta } =
+      parsePostFile(file);
     return meta;
   });
 
@@ -220,6 +407,76 @@ export function getPostBySlug(slug: string): Post | null {
 
 export function getPostsByCategory(categorySlug: string): PostMeta[] {
   return getAllPosts().filter((post) => post.categorySlug === categorySlug);
+}
+
+export function getPostsByTopic(topicSlug: string): PostMeta[] {
+  const all = getAllPosts();
+  const topicConfig = getTopicBySlug(topicSlug);
+  const bySlug = new Map(all.map((p) => [p.slug, p]));
+  const result: PostMeta[] = [];
+  const seen = new Set<string>();
+
+  if (topicConfig) {
+    for (const slug of topicConfig.orderedSlugs) {
+      const found = bySlug.get(slug);
+      if (found && !seen.has(found.slug)) {
+        result.push(found);
+        seen.add(found.slug);
+      }
+    }
+  }
+
+  for (const post of all) {
+    if (post.topic === topicSlug && !seen.has(post.slug)) {
+      result.push(post);
+      seen.add(post.slug);
+    }
+  }
+
+  return result;
+}
+
+export function getNextStepPosts(post: PostMeta, limit = 2): PostMeta[] {
+  const all = getAllPosts().filter((item) => item.slug !== post.slug);
+  const bySlug = new Map(all.map((item) => [item.slug, item]));
+
+  const manualSlugs: string[] = [];
+  if (post.nextStep) manualSlugs.push(post.nextStep);
+  for (const slug of post.related) {
+    if (!manualSlugs.includes(slug)) {
+      manualSlugs.push(slug);
+    }
+  }
+
+  const chosen: PostMeta[] = [];
+  const seen = new Set<string>();
+
+  for (const slug of manualSlugs) {
+    const found = bySlug.get(slug);
+    if (found && !seen.has(found.slug)) {
+      chosen.push(found);
+      seen.add(found.slug);
+    }
+    if (chosen.length >= limit) return chosen;
+  }
+
+  const sameTopic = post.topic
+    ? all.filter((item) => item.topic === post.topic && !seen.has(item.slug))
+    : [];
+  const sameCategory = all.filter(
+    (item) => item.categorySlug === post.categorySlug && !seen.has(item.slug)
+  );
+  const others = all.filter((item) => !seen.has(item.slug));
+
+  for (const candidate of [...sameTopic, ...sameCategory, ...others]) {
+    if (!seen.has(candidate.slug)) {
+      chosen.push(candidate);
+      seen.add(candidate.slug);
+    }
+    if (chosen.length >= limit) break;
+  }
+
+  return chosen;
 }
 
 export function getRelatedPosts(

@@ -18,8 +18,15 @@ export function NewsletterBox({
   );
   const [errorMessage, setErrorMessage] = useState("");
 
+  const isNewsletterEnabled =
+    process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === "true";
   const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL?.trim() || "";
   const inputId = `newsletter-email-${source}`;
+
+  // Trava editorial: formulário que não entrega nada não entra no ar
+  if (!isNewsletterEnabled || !webhookUrl) {
+    return null;
+  }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/posts";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { getAllPosts, getPostsByTopic } from "@/lib/posts";
+import { SITE_CONFIG, TOPICS } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -39,6 +39,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const topicRoutes: MetadataRoute.Sitemap = TOPICS.filter(
+    (topic) => getPostsByTopic(topic.slug).length > 0
+  ).map((topic) => ({
+    url: `${baseUrl}/tema/${topic.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt || post.date),
@@ -46,5 +55,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  return [...staticRoutes, ...topicRoutes, ...postRoutes];
 }
