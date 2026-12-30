@@ -181,6 +181,7 @@ export function HomeExplorer({ posts }: HomeExplorerProps) {
                   <div className="flex items-center justify-between gap-2">
                     <Link
                       href={`/tema/${topicConfig?.slug || "planilhas"}`}
+                      prefetch={false}
                       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition hover:opacity-85 ${badgeClass}`}
                     >
                       {badgeLabel}
@@ -192,7 +193,11 @@ export function HomeExplorer({ posts }: HomeExplorerProps) {
                   </div>
 
                   <h3 className="mt-3.5 text-lg font-bold leading-snug text-gray-900 transition group-hover:text-brand-blue">
-                    <Link href={`/blog/${post.slug}`} className="block">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      prefetch={false}
+                      className="block"
+                    >
                       {post.title}
                     </Link>
                   </h3>
@@ -218,6 +223,7 @@ export function HomeExplorer({ posts }: HomeExplorerProps) {
 
                   <Link
                     href={`/blog/${post.slug}`}
+                    prefetch={false}
                     aria-label={`Abrir modelo: ${post.title}`}
                     className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand-blue transition group-hover:translate-x-0.5"
                   >

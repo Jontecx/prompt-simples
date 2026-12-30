@@ -12,6 +12,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link
               href="/"
+              prefetch={false}
               className="inline-flex items-center gap-2 text-gray-900"
             >
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-brand-blue text-white">
@@ -35,6 +36,7 @@ export function Footer() {
                 <li key={topic.slug}>
                   <Link
                     href={`/tema/${topic.slug}`}
+                    prefetch={false}
                     className="text-gray-600 transition hover:text-brand-blue"
                   >
                     {topic.situationTitle}
@@ -51,7 +53,17 @@ export function Footer() {
             <ul className="mt-3 space-y-2.5 text-sm">
               <li>
                 <Link
+                  href="/blog"
+                  prefetch={false}
+                  className="text-gray-600 transition hover:text-brand-blue"
+                >
+                  Todos os Artigos
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/sobre"
+                  prefetch={false}
                   className="text-gray-600 transition hover:text-brand-blue"
                 >
                   Sobre Nós
@@ -60,6 +72,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contato"
+                  prefetch={false}
                   className="text-gray-600 transition hover:text-brand-blue"
                 >
                   Contato
@@ -68,6 +81,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/privacidade"
+                  prefetch={false}
                   className="text-gray-600 transition hover:text-brand-blue"
                 >
                   Política de Privacidade
@@ -76,18 +90,19 @@ export function Footer() {
               <li>
                 <Link
                   href="/termos"
+                  prefetch={false}
                   className="text-gray-600 transition hover:text-brand-blue"
                 >
                   Termos de Uso
                 </Link>
               </li>
               <li>
-                <Link
+                <a
                   href="/sitemap.xml"
                   className="text-gray-600 transition hover:text-brand-blue"
                 >
                   Mapa do Site (Sitemap)
-                </Link>
+                </a>
               </li>
             </ul>
           </div>

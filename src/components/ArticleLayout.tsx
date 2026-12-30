@@ -48,9 +48,7 @@ export function ArticleLayout({
   const visibleFaq = post.faq.slice(0, 3);
 
   const badgeLabel = topicConfig ? topicConfig.name : post.category;
-  const badgeHref = topicConfig
-    ? `/tema/${topicConfig.slug}`
-    : `/?categoria=${post.categorySlug}#artigos`;
+  const badgeHref = topicConfig ? `/tema/${topicConfig.slug}` : "/blog";
   const badgeClass =
     topicConfig?.badgeClass ||
     categoryConfig?.badgeClass ||
@@ -106,7 +104,7 @@ export function ArticleLayout({
         name: badgeLabel,
         item: topicConfig
           ? `${SITE_CONFIG.url}/tema/${topicConfig.slug}`
-          : `${SITE_CONFIG.url}/?categoria=${post.categorySlug}`,
+          : `${SITE_CONFIG.url}/blog`,
       },
       {
         "@type": "ListItem",
@@ -173,7 +171,7 @@ export function ArticleLayout({
             Início
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <Link href={badgeHref} className="hover:text-brand-blue">
+          <Link href={badgeHref} prefetch={false} className="hover:text-brand-blue">
             {badgeLabel}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -190,6 +188,7 @@ export function ArticleLayout({
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Link
                   href={badgeHref}
+                  prefetch={false}
                   className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold transition hover:opacity-85 ${badgeClass}`}
                 >
                   {badgeLabel}
@@ -365,7 +364,8 @@ export function ArticleLayout({
 
             <div className="mt-8">
               <Link
-                href={topicConfig ? `/tema/${topicConfig.slug}` : "/"}
+                href={topicConfig ? `/tema/${topicConfig.slug}` : "/blog"}
+                prefetch={false}
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-gray-700 hover:text-brand-blue"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />

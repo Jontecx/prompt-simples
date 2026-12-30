@@ -62,6 +62,9 @@ export default function RootLayout({
           type="font/woff"
           crossOrigin="anonymous"
         />
+        {adsenseClient && (
+          <meta name="google-adsense-account" content={adsenseClient} />
+        )}
       </head>
       <body className="flex min-h-screen flex-col bg-white font-sans text-gray-900 antialiased">
         <Header />
@@ -79,7 +82,7 @@ export default function RootLayout({
           <Script
             id="adsense-script"
             async
-            strategy="lazyOnload"
+            strategy="afterInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
             crossOrigin="anonymous"
           />

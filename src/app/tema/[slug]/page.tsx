@@ -96,6 +96,7 @@ export default function TopicPage({ params }: TopicPageProps) {
                 <li key={post.slug}>
                   <Link
                     href={`/blog/${post.slug}`}
+                    prefetch={false}
                     className="group block rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
                   >
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-gray-500">
@@ -151,6 +152,7 @@ export default function TopicPage({ params }: TopicPageProps) {
             <Link
               key={other.slug}
               href={`/tema/${other.slug}`}
+              prefetch={false}
               className="group flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3.5 transition hover:border-blue-300 hover:bg-blue-50/30"
             >
               <div>

@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
   tagline: "Inteligência Artificial prática, sem complicação.",
   description:
     "Tutoriais objetivos, guias comparativos e prompts prontos para copiar e usar no ChatGPT, Claude e Gemini no dia a dia de trabalho e negócios.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://promptsimples.com.br").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.promptsimples.com.br").replace(
     /\/+$/,
     ""
   ),

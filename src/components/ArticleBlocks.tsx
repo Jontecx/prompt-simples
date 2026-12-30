@@ -175,6 +175,7 @@ export function NextStepSection({ posts }: { posts: PostMeta[] }) {
           <Link
             key={related.slug}
             href={`/blog/${related.slug}`}
+            prefetch={false}
             className="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
           >
             <div>

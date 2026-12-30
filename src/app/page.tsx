@@ -135,6 +135,7 @@ export default function HomePage() {
                   <li key={topic.slug}>
                     <Link
                       href={`/tema/${topic.slug}`}
+                      prefetch={false}
                       className="group block rounded-xl border border-gray-100 bg-gray-50/70 p-3.5 transition hover:border-blue-200 hover:bg-blue-50/40"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -175,6 +176,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/sobre"
+                prefetch={false}
                 className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-blue hover:underline"
               >
                 <span>Conhecer o autor</span>
