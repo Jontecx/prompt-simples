@@ -96,14 +96,6 @@ export function Footer() {
                   Termos de Uso
                 </Link>
               </li>
-              <li>
-                <a
-                  href="/sitemap.xml"
-                  className="text-gray-600 transition hover:text-brand-blue"
-                >
-                  Mapa do Site (Sitemap)
-                </a>
-              </li>
             </ul>
           </div>
         </div>
